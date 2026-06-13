@@ -10,9 +10,10 @@ interface AnalysisCardProps {
   totalFindings: number;
   status: string;
   imageUrl?: string;
+  targetRoute?: '/(doctor)/result' | '/(patient)/result';
 }
 
-export function AnalysisCard({ id, filename, date, findings, totalFindings, status, imageUrl }: AnalysisCardProps) {
+export function AnalysisCard({ id, filename, date, findings, totalFindings, status, imageUrl, targetRoute = '/(doctor)/result' }: AnalysisCardProps) {
   const displayFindings = findings.slice(0, 2);
   const extra = findings.length - 2;
 
@@ -20,7 +21,7 @@ export function AnalysisCard({ id, filename, date, findings, totalFindings, stat
 
   return (
     <TouchableOpacity
-      onPress={() => router.push({ pathname: '/(doctor)/result', params: { analysisId: id } })}
+      onPress={() => router.push({ pathname: targetRoute, params: { analysisId: id } })}
       className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 mb-3"
     >
       {/* Thumbnail */}

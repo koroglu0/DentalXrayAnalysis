@@ -48,6 +48,7 @@ export default function PatientLayout() {
         }}
       />
       <Tabs.Screen name="feedback-detail" options={{ href: null }} />
+      <Tabs.Screen name="result" options={{ href: null }} />
     </Tabs>
   );
 }

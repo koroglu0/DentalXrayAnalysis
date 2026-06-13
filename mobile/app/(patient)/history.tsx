@@ -82,6 +82,7 @@ export default function PatientHistoryScreen() {
               totalFindings={analysis.total_findings || 0}
               status={analysis.status}
               imageUrl={analysis.image_url}
+              targetRoute="/(patient)/result"
             />
           ))
         )}

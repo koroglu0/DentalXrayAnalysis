@@ -26,6 +26,8 @@ export default function DoctorDashboardScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<'all' | 'pending'>('all');
 
+  const [totalPatients, setTotalPatients] = useState(0);
+
   const fetchData = useCallback(async () => {
     try {
       const [historyRes, pendingRes] = await Promise.all([
@@ -34,17 +36,25 @@ export default function DoctorDashboardScreen() {
       ]);
       setAnalyses(historyRes.data.history || historyRes.data || []);
       setPending(pendingRes.data.pending_xrays || pendingRes.data || []);
+
+      // Organizasyon hasta sayısını çek (hastalar ekranıyla tutarlı olsun)
+      if (user?.organization_id) {
+        const membersRes = await apiClient.get(`/api/organizations/${user.organization_id}/members`).catch(() => null);
+        if (membersRes) {
+          const members = membersRes.data.members || [];
+          const patientCount = members.filter((m: any) => m.role === 'patient' || !m.role).length;
+          setTotalPatients(patientCount);
+        }
+      }
     } catch {
       setAnalyses([]);
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [user?.organization_id]);
 
   useEffect(() => { fetchData(); }, [fetchData]);
-
-  const totalPatients = new Set(analyses.map((a: any) => a.patient_email || a.user_email).filter(Boolean)).size;
   const today = new Date().toISOString().slice(0, 10);
   const todayAnalyses = analyses.filter((a) => (a.date || (a as any).created_at)?.startsWith(today)).length;
 

@@ -51,7 +51,8 @@ export default function PatientHomeScreen() {
   const fetchDoctors = async (orgId: string) => {
     try {
       const res = await apiClient.get(`/api/organizations/${orgId}/members`);
-      setDoctors(res.data.members || res.data || []);
+      const allMembers = res.data.members || res.data || [];
+      setDoctors(allMembers.filter((m: any) => m.role === 'doctor'));
     } catch {
       setDoctors([]);
     }

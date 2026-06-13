@@ -375,8 +375,8 @@ export default function DoctorResultScreen() {
         </View>
         )}
 
-        {/* Hastaya Geri Bildirim Gönder butonu (tamamlanmış analizlerde) */}
-        {!isPending && (
+        {/* Hastaya Geri Bildirim Gönder butonu — sadece bir hastaya ait analizde göster */}
+        {!isPending && ((data as any)?.user_email || (data as any)?.patient_email) && (
           <TouchableOpacity
             onPress={() => setFeedbackModal(true)}
             className="bg-cyan-500 rounded-2xl py-4 items-center mt-4"
