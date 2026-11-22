@@ -18,13 +18,12 @@ CORS_CONFIG = {
         {
             'AllowedHeaders': ['*'],
             'AllowedMethods': ['GET', 'HEAD'],
-            'AllowedOrigins': [
+            # backend/.env içindeki CORS_ORIGINS + localhost adresleri
+            'AllowedOrigins': sorted(set(Config.CORS_ORIGINS + [
                 'http://localhost:5173',
                 'http://localhost:5174',
                 'http://localhost:3000',
-                'https://dental-ai-web-beta.vercel.app',
-                'https://dental-ai-955relbrn-mertkrgl02-8625s-projects.vercel.app',
-            ],
+            ])),
             'ExposeHeaders': ['ETag', 'Content-Length', 'Content-Type'],
             'MaxAgeSeconds': 3000,
         }

@@ -18,18 +18,23 @@ def register():
     try:
         from services.organization_service import OrganizationService
         
-        data = request.get_json()
-        print(f"📥 Register request data: {data}")
-        
+        data = request.get_json() or {}
+
         email = data.get('email')
         password = data.get('password')
         name = data.get('name')
         role = data.get('role', 'patient')
         invite_code = data.get('invite_code')  # Davet kodu
-        
+        print(f"📥 Register request: {email}, rol: {role}")
+
         if not email or not password or not name:
             return jsonify({'error': 'E-posta, şifre ve isim gereklidir'}), 400
-        
+
+        # Kayıt sırasında yalnızca hasta ve doktor rolü seçilebilir.
+        # Admin rolü sadece mevcut bir admin tarafından atanabilir.
+        if role not in ('patient', 'doctor'):
+            return jsonify({'error': 'Geçersiz rol'}), 400
+
         # Davet kodu varsa doğrula
         organization_id = None
         if invite_code:
@@ -407,7 +412,7 @@ def cognito_callback():
         print(f"🔐 Cognito callback with authorization code")
         
         # Cognito token endpoint'ine istek at
-        cognito_domain = f"dental-ai-app.auth.{Config.COGNITO_REGION}.amazoncognito.com"
+        cognito_domain = Config.COGNITO_DOMAIN
         token_url = f"https://{cognito_domain}/oauth2/token"
         
         # Token exchange parametreleri
@@ -452,7 +457,7 @@ def cognito_callback():
         user_data = {}
         
         try:
-            cognito_domain = f"dental-ai-app.auth.{Config.COGNITO_REGION}.amazoncognito.com"
+            cognito_domain = Config.COGNITO_DOMAIN
             userinfo_response = requests.get(
                 f"https://{cognito_domain}/oauth2/userInfo",
                 headers={'Authorization': f'Bearer {access_token}'}

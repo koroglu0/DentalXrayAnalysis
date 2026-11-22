@@ -69,7 +69,7 @@ class CognitoService:
                 'UserAttributes': user_attributes
             }
             
-            print(f"🔐 Cognito sign_up params: {params}")
+            print(f"🔐 Cognito sign_up: {email}")
             
             # Client secret varsa ekle
             secret_hash = self._get_secret_hash(email)

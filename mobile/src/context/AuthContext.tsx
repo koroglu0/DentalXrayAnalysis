@@ -101,11 +101,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try { await WebBrowser.warmUpAsync(); } catch {}
 
     const cognitoUrl =
-      'https://dental-ai-app.auth.eu-north-1.amazoncognito.com/oauth2/authorize' +
+      `https://${config.cognitoDomain}/oauth2/authorize` +
       '?identity_provider=Google' +
       `&redirect_uri=${encodeURIComponent(redirectUri)}` +
       '&response_type=code' +
-      '&client_id=37q6ca4cj7s4mjk16r8dgq57u4' +
+      `&client_id=${config.cognitoClientId}` +
       '&scope=email%20openid%20profile';
 
     let result: WebBrowser.WebBrowserAuthSessionResult;

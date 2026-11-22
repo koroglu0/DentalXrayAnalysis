@@ -164,7 +164,10 @@ def role_required(*roles):
                         pass
 
                     # Cognito token doğrulama
-                    claims = cognito_verifier.verify_token(token, token_use='access')
+                    try:
+                        claims = cognito_verifier.verify_token(token, token_use='access')
+                    except ValueError as e:
+                        return jsonify({'error': str(e)}), 401
                     cognito_sub = claims.get('sub')
                     email = claims.get('email')
                     username = claims.get('username') or claims.get('cognito:username')
@@ -193,6 +196,12 @@ def role_required(*roles):
                         user_role = user_data.get('role', 'patient')
                     else:
                         user_role = 'patient'
+                        user_data = {
+                            'sub': cognito_sub,
+                            'email': email or username,
+                            'username': username,
+                            'role': 'patient'
+                        }
                 else:
                     # Yerleşik JWT doğrulama
                     data = jwt.decode(token, Config.SECRET_KEY, algorithms=['HS256'])
@@ -208,6 +217,6 @@ def role_required(*roles):
                 return jsonify({'error': 'Token süresi dolmuş'}), 401
             except jwt.InvalidTokenError:
                 return jsonify({'error': 'Geçersiz token'}), 401
-        
+
         return decorated
     return decorator

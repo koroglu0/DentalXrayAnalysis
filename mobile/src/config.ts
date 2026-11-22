@@ -1,8 +1,8 @@
-// API Base URL
-const DEV_API_URL = 'https://dental-ai-backend-production-c813.up.railway.app';
-
+// Değerler mobile/.env dosyasından okunur (EXPO_PUBLIC_* değişkenleri build sırasında gömülür).
 export const config = {
-  apiBaseUrl: DEV_API_URL,
+  apiBaseUrl: process.env.EXPO_PUBLIC_API_URL || 'http://10.0.2.2:5000',
+  cognitoDomain: process.env.EXPO_PUBLIC_COGNITO_DOMAIN || '',
+  cognitoClientId: process.env.EXPO_PUBLIC_COGNITO_CLIENT_ID || '',
   tokenKey: 'dental_ai_token',
   refreshTokenKey: 'dental_ai_refresh_token',
   idTokenKey: 'dental_ai_id_token',

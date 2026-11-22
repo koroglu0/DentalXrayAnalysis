@@ -1,52 +1,25 @@
 /**
- * AWS Amplify Configuration
- * Cognito User Pool ayarları
+ * AWS Cognito Configuration
+ * Değerler .env (VITE_COGNITO_*) dosyasından okunur.
  */
 
-export const awsConfig = {
-  Auth: {
-    Cognito: {
-      userPoolId: 'eu-north-1_ONiI51l8a',
-      userPoolClientId: '37q6ca4cj7s4mjk16r8dgq57u4',
-      region: 'eu-north-1',
-      loginWith: {
-        email: true,
-        oauth: {
-          domain: 'dental-ai-app.auth.eu-north-1.amazoncognito.com', // Cognito domain'inizi buraya yazın
-          scopes: ['email', 'profile', 'openid'],
-          redirectSignIn: ['https://dental-ai-web-beta.vercel.app/auth/callback', 'http://localhost:5173/auth/callback'],
-          redirectSignOut: ['https://dental-ai-web-beta.vercel.app/login', 'http://localhost:5173/login'],
-          responseType: 'code',
-          providers: ['Google']
-        }
-      },
-      signUpVerificationMethod: 'code',
-      userAttributes: {
-        email: {
-          required: true,
-        },
-        name: {
-          required: true,
-        },
-      },
-      passwordFormat: {
-        minLength: 8,
-        requireLowercase: true,
-        requireUppercase: true,
-        requireNumbers: true,
-        requireSpecialCharacters: false,
-      },
-    }
-  }
-};
+const region = import.meta.env.VITE_COGNITO_REGION || 'eu-north-1';
+const clientId = import.meta.env.VITE_COGNITO_CLIENT_ID || '';
+// Örn: my-prefix.auth.eu-north-1.amazoncognito.com
+const domain = import.meta.env.VITE_COGNITO_DOMAIN || '';
 
-// Cognito OAuth URL'leri
+// Callback adresi uygulamanın çalıştığı domain'den türetilir
+// (localhost, Vercel önizleme veya canlı domain fark etmez).
+// Bu adresin Cognito app client'ında "Allowed callback URLs" listesinde olması gerekir.
+const redirectUri = typeof window !== 'undefined'
+  ? `${window.location.origin}/auth/callback`
+  : 'http://localhost:5173/auth/callback';
+
 export const cognitoOAuthConfig = {
-  domain: 'dental-ai-app.auth.eu-north-1.amazoncognito.com', // Cognito domain'inizi buraya yazın
-  clientId: '37q6ca4cj7s4mjk16r8dgq57u4',
-  redirectUri: typeof window !== 'undefined' && window.location.hostname !== 'localhost'
-    ? 'https://dental-ai-web-beta.vercel.app/auth/callback'
-    : 'http://localhost:5173/auth/callback',
+  region,
+  domain,
+  clientId,
+  redirectUri,
   responseType: 'code',
   scope: 'email openid profile',
 };
@@ -56,4 +29,3 @@ export const getGoogleSignInUrl = () => {
   const { domain, clientId, redirectUri, responseType, scope } = cognitoOAuthConfig;
   return `https://${domain}/oauth2/authorize?identity_provider=Google&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=${responseType}&client_id=${clientId}&scope=${encodeURIComponent(scope)}`;
 };
-

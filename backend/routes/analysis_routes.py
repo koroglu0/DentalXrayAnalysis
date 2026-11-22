@@ -263,9 +263,17 @@ def delete_analysis(current_user, analysis_id):
 def get_image_url(current_user):
     """S3 görüntüsü için geçici pre-signed URL üret (1 saat geçerli)"""
     s3_key = request.args.get('key', '')
-    if not s3_key or not s3_key.startswith('xrays/'):
+    if not s3_key or not s3_key.startswith('xrays/') or '..' in s3_key:
         return jsonify({'error': 'Geçersiz key'}), 400
-    url = s3_service.generate_presigned_url(s3_key)
+
+    # Hastalar sadece kendi klasörlerindeki röntgenlere erişebilir
+    if current_user.get('role', 'patient') == 'patient':
+        email = current_user.get('email') or ''
+        safe_email = email.replace('@', '_at_').replace('.', '_')
+        if not email or not s3_key.startswith(f"xrays/{safe_email}/"):
+            return jsonify({'error': 'Yetkiniz yok'}), 403
+
+    url =s3_service.generate_presigned_url(s3_key)
     if not url:
         return jsonify({'error': 'URL oluşturulamadı'}), 500
     return jsonify({'url': url}), 200

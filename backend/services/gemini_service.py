@@ -11,11 +11,11 @@ class GeminiService:
     
     def __init__(self):
         self.api_key = os.getenv('GEMINI_API_KEY', '')
-        # Güncel Gemini model isimleri
+        # Sırayla denenecek Gemini modelleri (GEMINI_MODELS ile değiştirilebilir)
         self.models = [
-            "gemini-1.5-flash",
-            "gemini-1.5-pro",
-            "gemini-2.0-flash-exp"
+            m.strip()
+            for m in os.getenv('GEMINI_MODELS', 'gemini-3.5-flash,gemini-flash-latest').split(',')
+            if m.strip()
         ]
         self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
     

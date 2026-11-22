@@ -68,3 +68,6 @@ Thumbs.db
 .elasticbeanstalk/*
 !.elasticbeanstalk/*.cfg.yml
 !.elasticbeanstalk/*.global.yml
+
+# AWS kurulum çıktısı (hesap numarası içerir)
+infrastructure/iam-app-policy.json
