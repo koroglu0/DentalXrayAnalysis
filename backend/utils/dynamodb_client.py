@@ -20,19 +20,9 @@ class DynamoDBClient:
     def _initialize(self):
         """DynamoDB bağlantısını başlat"""
         try:
-            # AWS credentials kontrolü
-            if not Config.AWS_ACCESS_KEY_ID or not Config.AWS_SECRET_ACCESS_KEY:
-                print("⚠️  AWS credentials bulunamadı - .env dosyasını kontrol edin")
-                self._dynamodb = None
-                self._client = None
-                return
-            
-            # DynamoDB client oluştur
-            session = boto3.Session(
-                aws_access_key_id=Config.AWS_ACCESS_KEY_ID,
-                aws_secret_access_key=Config.AWS_SECRET_ACCESS_KEY,
-                region_name=Config.AWS_REGION
-            )
+            # Kimlik bilgileri boto3'ün varsayılan zincirinden gelir:
+            # yerelde .env'deki AWS_ACCESS_KEY_ID/SECRET, Lambda'da yürütme rolü.
+            session = boto3.Session(region_name=Config.AWS_REGION)
             
             # Resource ve client oluştur
             if Config.DYNAMODB_ENDPOINT:

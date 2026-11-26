@@ -1,0 +1,7 @@
+# Vercel'e yalnızca web uygulaması yüklenir (proje Root Directory: dental-ai-web)
+/*
+!/dental-ai-web
+/dental-ai-web/node_modules
+/dental-ai-web/dist
+/dental-ai-web/.env
+/dental-ai-web/.vercel

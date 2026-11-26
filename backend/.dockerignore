@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+data/
+check_*.py
+migrate_uploads_to_s3.py
+setup_s3_cors.py
+Dockerfile*
+Procfile
+README.md

@@ -71,3 +71,6 @@ Thumbs.db
 
 # AWS kurulum çıktısı (hesap numarası içerir)
 infrastructure/iam-app-policy.json
+
+# Vercel CLI bağlantısı
+.vercel

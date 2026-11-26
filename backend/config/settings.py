@@ -71,7 +71,7 @@ class Config:
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     DATA_DIR = os.path.join(BASE_DIR, 'data')
     
-    UPLOAD_FOLDER = os.path.join(DATA_DIR, 'uploads')
+    UPLOAD_FOLDER = os.getenv('UPLOAD_FOLDER') or os.path.join(DATA_DIR, 'uploads')
     
     # Model
     MODEL_PATH = os.path.join(BASE_DIR, 'best_final.pt')

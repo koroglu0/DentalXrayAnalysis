@@ -264,7 +264,7 @@ def main():
     print(f"🔗 AWS hesabı: {account_id}, bölge: {args.region}\n")
 
     frontends = [u.rstrip('/') for u in args.frontend_url]
-    web_origins = ['http://localhost:5173'] + frontends
+    web_origins = list(dict.fromkeys(['http://localhost:5173'] + frontends))
     callback_urls = [f'{o}/auth/callback' for o in web_origins] + [f'{args.mobile_scheme}://auth/callback']
     logout_urls = [f'{o}/login' for o in web_origins] + [f'{args.mobile_scheme}://login']
 

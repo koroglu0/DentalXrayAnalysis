@@ -1,0 +1,45 @@
+# AWS Lambda imajı: Flask uygulaması Lambda Web Adapter ile değiştirilmeden çalışır.
+# Derleme ve dağıtım: python infrastructure/deploy_lambda.py
+FROM public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 AS adapter
+
+FROM python:3.12-slim
+
+COPY --from=adapter /lambda-adapter /opt/extensions/lambda-adapter
+
+# opencv-python-headless libGL gerektirmez; yalnızca glib yeterli
+RUN apt-get -o Acquire::Retries=5 update \
+    && apt-get -o Acquire::Retries=5 install -y --no-install-recommends libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+ENV PIP_DEFAULT_TIMEOUT=120 \
+    PIP_RETRIES=10 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/tmp \
+    YOLO_CONFIG_DIR=/tmp/Ultralytics \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    UPLOAD_FOLDER=/tmp/uploads \
+    AWS_LWA_PORT=8080 \
+    AWS_LWA_READINESS_CHECK_PATH=/api/health \
+    AWS_LWA_ASYNC_INIT=true
+
+COPY requirements.txt .
+
+# Önce CPU-only torch (PyPI'deki CUDA sürümü imajı birkaç GB büyütür),
+# sonra diğer paketler; opencv'nin yalnızca headless sürümü kalır.
+# pip önbelleği imaja girmez, yalnızca yeniden derlemelerde indirmeleri hızlandırır.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install -r requirements.txt ultralytics==8.3.245
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip uninstall -y opencv-python opencv-python-headless \
+    && pip install --no-deps opencv-python-headless==4.12.0.88
+
+COPY . .
+
+# Model ağırlıklarını derleme sırasında doğrula
+RUN test -f best_final.pt
+
+CMD ["gunicorn", "application:application", "--bind", "0.0.0.0:8080", "--workers", "1", "--threads", "1", "--timeout", "170"]

@@ -15,8 +15,6 @@ class CognitoService:
         self.client = boto3.client(
             'cognito-idp',
             region_name=Config.COGNITO_REGION,
-            aws_access_key_id=Config.AWS_ACCESS_KEY_ID,
-            aws_secret_access_key=Config.AWS_SECRET_ACCESS_KEY
         )
         self.user_pool_id = Config.COGNITO_USER_POOL_ID
         self.client_id = Config.COGNITO_APP_CLIENT_ID
