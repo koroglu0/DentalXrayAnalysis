@@ -7,7 +7,7 @@ AI-powered dental X-ray analysis using YOLO object detection. Detects cavities, 
 - **Backend**: Python 3.10+, Flask 3.1.2, Ultralytics YOLO, OpenCV, PyJWT, Flask-CORS
 - **Web Frontend**: React 19.1, Vite 7.1, Tailwind CSS 3.4, React Router 7.9, Axios, jsPDF
 - **Mobile**: React Native 0.81.5 (Expo 54), NativeWind, Tailwind CSS
-- **Infrastructure**: AWS DynamoDB, AWS CDK (Python), optionally AWS Cognito auth
+- **Infrastructure**: AWS Lambda (container image + Lambda Web Adapter), DynamoDB, S3, Cognito (with Google sign-in); web on Vercel
 
 ## Directory Structure
 
@@ -15,12 +15,12 @@ AI-powered dental X-ray analysis using YOLO object detection. Detects cavities, 
 backend/             Flask API — routes/, services/, middleware/, config/, utils/, data/
 dental-ai-web/       React web app — src/pages/, src/components/, src/services/
 mobile/              Expo React Native app — app/(auth)/, (doctor)/, (patient)/, (admin)/
-infrastructure/      AWS CDK stacks for DynamoDB
+infrastructure/      boto3 scripts: setup_aws.py (S3, Cognito), deploy_lambda.py (backend deploy)
 ```
 
 Key files:
 - `backend/app.py` — Flask entry point
-- `backend/best.pt` — YOLO model weights (not in git)
+- `backend/best_final.pt` — YOLO model weights (tracked in git, ~22 MB)
 - `backend/config/settings.py` — Dev/Prod/Test config classes
 
 ## Running Locally
@@ -40,30 +40,23 @@ cd dental-ai-web && npm run dev   # http://localhost:5173
 cd mobile && npm start
 ```
 
-**Docker (prod):**
+**Deploy:**
 ```bash
-docker build -t dental-ai . && docker run -p 5000:8000 dental-ai
+python infrastructure/deploy_lambda.py --profile dental-admin --cors-origin <frontend-url>   # backend → Lambda
+vercel deploy --prod   # web; run from the repo root (Vercel Root Directory = dental-ai-web, see .vercelignore)
 ```
+Pushing `main` also redeploys the web app (Vercel is connected to GitHub).
 
 ## Environment Variables
 
 **`backend/.env`:**
 ```
-SECRET_KEY=
-FLASK_ENV=development
-USE_DYNAMODB=true
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-DYNAMODB_ENDPOINT=
-USE_COGNITO=false
-COGNITO_USER_POOL_ID=
-COGNITO_APP_CLIENT_ID=
+See backend/.env.example (AWS, S3_BUCKET_NAME, COGNITO_*, CORS_ORIGINS, GEMINI_*, ADMIN_INVITE_CODE)
 ```
 
 **`dental-ai-web/.env`:**
 ```
-VITE_API_URL=http://localhost:5000
+VITE_API_BASE_URL=http://localhost:5000   # plus VITE_COGNITO_*; see .env.example
 ```
 
 ## API Routes
@@ -83,9 +76,9 @@ VITE_API_URL=http://localhost:5000
 
 ## Storage
 
-Toggle with `USE_DYNAMODB` env var:
-- `false` → local JSON files in `backend/data/`
-- `true` → AWS DynamoDB (deploy infra first: `cd infrastructure && .\deploy-stack.bat`)
+- AWS DynamoDB tables `DentalAI_*` (auto-created on startup by `utils/dynamodb_client.py`)
+- X-ray images in S3, served via presigned URLs
+- AWS credentials come from boto3's default chain: `.env` keys locally, the execution role on Lambda
 
 ## Roles
 
@@ -93,6 +86,6 @@ Toggle with `USE_DYNAMODB` env var:
 
 ## Notes
 
-- YOLO model file (`best.pt`) is large; not tracked in git — must be present at `backend/best.pt`
-- Railway deploy: uses `backend/Dockerfile` + `Procfile` with gunicorn
+- Lambda has a read-only filesystem; only `/tmp` is writable (`UPLOAD_FOLDER`, Ultralytics config dirs point there)
+- Function URL request limit is ~6 MB, so very large X-ray uploads fail
 - Web dark mode supported
