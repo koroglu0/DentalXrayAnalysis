@@ -1,244 +1,400 @@
-# 🦷 Dental X-Ray AI Analysis System
+<div align="center">
 
-AI destekli diş röntgeni analiz sistemi. YOLO tabanlı nesne tespiti ile diş röntgenlerinde otomatik bulgu tespiti yapar.
+# 🦷 Dental X-Ray AI
 
-## 🌟 Özellikler
+### Diş röntgenlerinde yapay zeka destekli bulgu tespiti ve klinik akış yönetimi
 
-- 🤖 **AI Destekli Analiz**: YOLO modeli ile otomatik diş röntgeni analizi
-- 🎯 **Akıllı Tespit**: Çürük, apse, dolgu, implant ve diğer dental patolojilerin tespiti
-- 📊 **Detaylı Raporlama**: Risk seviyeleri, güven skorları ve klinik öneriler
-- 📄 **PDF Rapor**: Analiz sonuçlarını PDF olarak indirme
-- � **Analiz Geçmişi**: Geçmiş analizleri görüntüleme ve takip
-- 🔐 **Kullanıcı Sistemi**: Kayıt olma ve giriş yapma
-- 🎨 **Modern Arayüz**: React + Tailwind CSS ile responsive tasarım
-- � **Dark Mode**: Koyu tema desteği
-- 📱 **Responsive**: Tüm cihazlarda çalışır
+YOLO ile röntgendeki bulguları saniyeler içinde işaretler, Gemini ile klinik rapor yazar,<br>
+doktor, hasta ve yöneticiyi tek bir platformda (web + mobil) buluşturur.
+
+<br>
+
+[![Canlı Demo](https://img.shields.io/badge/🚀_Canlı_Demo-dental--ai--web--beta.vercel.app-0ea5e9?style=for-the-badge)](https://dental-ai-web-beta.vercel.app)
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=flat-square&logo=flask&logoColor=white)
+![YOLO](https://img.shields.io/badge/Ultralytics-YOLO-111F68?style=flat-square&logo=yolo&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.9_CPU-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+<br>
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-54-000020?style=flat-square&logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-0.81-61DAFB?style=flat-square&logo=react&logoColor=black)
+<br>
+![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-FF9900?style=flat-square&logo=awslambda&logoColor=white)
+![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=flat-square&logo=amazondynamodb&logoColor=white)
+![S3](https://img.shields.io/badge/Amazon_S3-569A31?style=flat-square&logo=amazons3&logoColor=white)
+![Cognito](https://img.shields.io/badge/Cognito-DD344C?style=flat-square&logo=amazonaws&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+</div>
+
+---
+
+## 📑 İçindekiler
+
+- [✨ Özellikler](#-özellikler)
+- [🧠 Yapay Zeka Modeli](#-yapay-zeka-modeli)
+- [🏗️ Mimari](#️-mimari)
+- [👥 Roller](#-roller)
+- [📁 Proje Yapısı](#-proje-yapısı)
+- [🚀 Yerelde Çalıştırma](#-yerelde-çalıştırma)
+- [☁️ Canlıya Alma](#️-canlıya-alma)
+- [📡 API](#-api)
+- [🔒 Güvenlik](#-güvenlik)
+- [⚠️ Sorumluluk Reddi](#️-sorumluluk-reddi)
+
+---
+
+## ✨ Özellikler
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🤖 Yapay Zeka
+- **YOLO tabanlı tespit:** röntgendeki bulgular kutucuklarla işaretlenir
+- **Güven skoru ve risk seviyesi:** her bulgu için ayrı ayrı
+- **Gemini klinik raporu:** özet, risk değerlendirmesi, tedavi planı, takip önerileri
+- **PDF rapor:** sonuçları tek tıkla indirme
+
+</td>
+<td width="50%" valign="top">
+
+### 🩺 Klinik Akış
+- **Hasta → doktor röntgen gönderimi:** bekleyen analizler kuyruğu
+- **Doktor geri bildirimi:** hastaya bildirim olarak düşer
+- **Randevu sistemi:** müsait saatler, talep ve onay akışı
+- **Hasta notları:** doktora özel klinik notlar
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🏥 Organizasyon
+- **Klinik / organizasyon yönetimi**
+- **Davet koduyla katılım:** kodu yenileme, üyeleri listeleme
+- **Yönetici paneli:** kullanıcı istatistikleri, hesap açma/kapama
+
+</td>
+<td width="50%" valign="top">
+
+### 🔐 Kimlik ve Platform
+- **AWS Cognito:** e-posta doğrulama, şifre sıfırlama
+- **Google ile giriş** (Cognito Hosted UI)
+- **Web + mobil:** aynı backend, React ve Expo istemcileri
+- **Karanlık mod** ve tamamen responsive arayüz
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🧠 Yapay Zeka Modeli
+
+Model, dental röntgen veri seti üzerinde eğitilmiş bir **Ultralytics YOLO** modelidir (`backend/best_final.pt`, ~22 MB) ve dört sınıf tanır:
+
+| Sınıf | Açıklama |
+|:--|:--|
+| 🕳️ **Cavity** | Diş çürüğü |
+| 🪥 **Fillings** | Dolgu |
+| 🦷 **Impacted Tooth** | Gömülü diş |
+| 🔩 **Implant** | İmplant |
+
+Analiz akışı:
+
+```mermaid
+flowchart LR
+    A[📤 Röntgen yükleme] --> B[🧠 YOLO tespiti]
+    B --> C[📊 Risk ve güven skorları]
+    C --> D[☁️ S3'e kayıt]
+    D --> E[✍️ Gemini klinik raporu]
+    E --> F[📄 PDF ve geçmiş]
+```
+
+---
+
+## 🏗️ Mimari
+
+```mermaid
+flowchart TB
+    subgraph Clients["🖥️ İstemciler"]
+        WEB["⚛️ Web<br/>React + Vite<br/>Vercel"]
+        MOB["📱 Mobil<br/>Expo / React Native"]
+    end
+
+    subgraph AWS["☁️ AWS · eu-north-1"]
+        COG["🔐 Cognito<br/>+ Google IdP"]
+        LAMBDA["λ Lambda<br/>Flask + YOLO<br/>container imajı"]
+        DDB[("🗄️ DynamoDB<br/>DentalAI_*")]
+        S3[("🪣 S3<br/>röntgenler")]
+    end
+
+    GEM["✨ Google Gemini"]
+
+    WEB -- giriş --> COG
+    MOB -- giriş --> COG
+    WEB -- "REST + JWT" --> LAMBDA
+    MOB -- "REST + JWT" --> LAMBDA
+    LAMBDA --> DDB
+    LAMBDA --> S3
+    LAMBDA --> GEM
+    WEB -. "presigned URL" .-> S3
+```
+
+| Katman | Teknoloji | Notlar |
+|:--|:--|:--|
+| **Backend** | Flask 3 · Ultralytics YOLO · OpenCV · gunicorn | AWS Lambda'da [Lambda Web Adapter](https://github.com/awslabs/aws-lambda-web-adapter) ile, kod değişmeden çalışır |
+| **Web** | React 19 · Vite 7 · Tailwind 3.4 · React Router 7 · jsPDF | Vercel'de barınır, `main`'e her push'ta otomatik yayınlanır |
+| **Mobil** | Expo 54 · React Native 0.81 · NativeWind | Doktor, hasta ve yönetici ekranları |
+| **Veri** | DynamoDB · S3 | Tablolar ilk açılışta otomatik oluşturulur, görseller presigned URL ile sunulur |
+| **Kimlik** | Cognito · Google OAuth | Rol bilgisi JWT ile her istekte doğrulanır |
+| **Rapor** | Google Gemini | Erişilemezse kural tabanlı yedek rapor üretilir |
+
+> 💸 **Maliyet:** Backend, Lambda'nın ücretsiz kotası içinde çalışır; aylık gider yalnızca imaj depolama (~0,10 $) kadardır. Kullanılmadığında hiç ücret yazmaz.
+
+---
+
+## 👥 Roller
+
+| | 🧑‍⚕️ Doktor | 🙋 Hasta | 🛡️ Yönetici |
+|:--|:-:|:-:|:-:|
+| Röntgen analizi yapma | ✅ | | |
+| Röntgeni doktora gönderme | | ✅ | |
+| Bekleyen röntgenleri analiz etme | ✅ | | |
+| Geri bildirim ve bildirimler | gönderir | alır | |
+| Randevu | onaylar | talep eder | |
+| Hasta notları | ✅ | | |
+| Organizasyon | katılır | katılır | yönetir |
+| Kullanıcı yönetimi | | | ✅ |
+
+---
 
 ## 📁 Proje Yapısı
 
 ```
-BitirmeProjesi/
-├── dental-ai-web/          # React Frontend
-│   ├── src/
-│   │   ├── components/     # Yeniden kullanılabilir bileşenler
-│   │   ├── pages/          # Sayfa bileşenleri
-│   │   ├── services/       # API servisleri
-│   │   └── types/          # TypeScript tipleri
-│   ├── public/
-│   └── package.json
-├── backend/                # Flask Backend
-│   ├── routes/             # API endpoints
-│   ├── services/           # Business logic
-│   ├── models/             # Data models
-│   ├── utils/              # Helper functions
-│   ├── config/             # Configuration
-│   ├── middleware/         # Auth & middleware
-│   └── app.py              # Main application
-├── infrastructure/         # AWS CDK Infrastructure ⭐ YENİ
-│   ├── stacks/             # CDK stack definitions
-│   │   └── dynamodb_stack.py  # DynamoDB tables
-│   ├── app.py              # CDK app entry point
-│   ├── requirements.txt    # CDK dependencies
-│   └── *.bat               # Deployment scripts
-├── best.pt                 # YOLO Model
-├── requirements.txt        # Python dependencies
-└── data/                   # Local data storage
+Dental_X_ray_AI/
+├── 🐍 backend/                 Flask API
+│   ├── routes/                 auth · analysis · organization · note · user · feedback · appointment
+│   ├── services/               ai (YOLO) · gemini · cognito · s3 · analiz · randevu · not · organizasyon
+│   ├── middleware/             JWT / Cognito doğrulama, rol kontrolü
+│   ├── config/settings.py      ortam değişkenleri ve ayarlar
+│   ├── utils/                  DynamoDB istemcisi, yardımcılar
+│   ├── best_final.pt           YOLO model ağırlıkları
+│   └── Dockerfile.lambda       Lambda container imajı
+├── ⚛️ dental-ai-web/           React web uygulaması
+│   └── src/                    pages · components · config
+├── 📱 mobile/                  Expo uygulaması
+│   └── app/                    (auth) · (doctor) · (patient) · (admin)
+└── ☁️ infrastructure/
+    ├── setup_aws.py            S3 + Cognito (+ Google) kurulumu
+    └── deploy_lambda.py        backend'i Lambda'ya yayınlama
 ```
 
-## 🛠️ Teknolojiler
+---
 
-### Backend
-- **Flask**: Python web framework
-- **YOLO (Ultralytics)**: Nesne tespiti için AI modeli
-- **OpenCV**: Görüntü işleme
-- **PyJWT**: Kullanıcı kimlik doğrulama
-- **Flask-CORS**: Cross-origin istekleri için
+## 🚀 Yerelde Çalıştırma
 
-### Frontend
-- **React 18.3**: Modern UI framework
-- **Vite 7.1**: Hızlı build tool
-- **Tailwind CSS 3.4**: Utility-first CSS framework
-- **React Router 7.9**: Client-side routing
-- **jsPDF + autoTable**: PDF oluşturma
-- **Axios**: HTTP istekleri
+**Gereksinimler:** Python 3.10+, Node.js 18+, bir AWS hesabı
 
-### AWS Infrastructure ⭐ YENİ
-- **AWS DynamoDB**: NoSQL veritabanı (Users, Analyses, Patients, Organizations, Notes)
-- **AWS CDK**: Infrastructure as Code (Python)
-- **CloudFormation**: Stack yönetimi
-- **IAM**: Güve
-- AWS Account (DynamoDB için) ⭐ YENİ
-- AWS CLI configured (opsiyonel, AWS kullanımı için)nlik ve erişim kontrolü
-
-## 📋 Gereksinimler
-
-- Python 3.10+
-- Node.js 18+
-- npm veya yarn
-
-## 🚀 Kurulum
-
-### 1. Repository'yi Klonlayın
+<details open>
+<summary><b>1️⃣ AWS kaynaklarını kur</b> (bir kez)</summary>
 
 ```bash
-git clone https://github.com/koroglu0/Dental_X_ray_AI.git
-cd Dental_X_ray_AI
+pip install boto3 python-dotenv
+python infrastructure/setup_aws.py --bucket <benzersiz-bucket-adi> --domain-prefix <cognito-on-eki> --frontend-url http://localhost:5173
 ```
 
-### 2. Backend Kurulumu
+Script; S3 bucket'ını, Cognito kullanıcı havuzunu ve web istemcisini oluşturur, `.env` dosyalarına yazılacak değerleri ekrana basar. Google girişi için `--google` ekleyin.
+
+</details>
+
+<details open>
+<summary><b>2️⃣ Backend</b> → <code>http://localhost:5000</code></summary>
 
 ```bash
-# Virtual environment oluşturun
+cd backend
 python -m venv .venv
-
-# Virtual environment'ı aktifleştirin
-# Windows:
-.venv\Scripts\activate
-# Linux/Mac:
-source .venv/bin/activate
-
-# Gerekli paketleri yükleyin
+.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env            # değerleri doldurun
+python app.py
 ```
 
-### 3. YOLO Model Dosyası
+</details>
 
-**Önemli:** `best.pt` model dosyası boyutu büyük olduğu için GitHub'a yüklenmemiştir. Model dosyasını aşağıdaki şekilde edinin:
-
-1. Kendi eğittiğiniz YOLO modelini kullanın
-2. Veya proje sahibinden model dosyasını edinin
-3. `besAWS DynamoDB Kurulumu ⭐ YENİ (Opsiyonel)
-
-AWS DynamoDB kullanmak istiyorsanız:
-
-```bash
-cd infrastructure
-
-# CDK kurulumu ve setup
-.\setup-cdk.bat
-
-# AWS credentials yapılandırma
-aws configure
-
-# Stack'i deploy et
-.\deploy-stack.bat
-```
-
-Detaylı talimatlar için: [infrastructure/README.md](infrastructure/README.md)
-
-**Not:** DynamoDB kullanmak istemiyorsanız, `backend/.env` dosyasında `USE_DYNAMODB=false` yapın. Sistem otomatik olarak local JSON dosya sistemini kullanacaktır.
-
-### 5. t.pt` dosyasını proje kök dizinine yerleştirin
-
-### 4. Frontend Kurulumu
+<details open>
+<summary><b>3️⃣ Web</b> → <code>http://localhost:5173</code></summary>
 
 ```bash
 cd dental-ai-web
 npm install
-```
-
-## ▶️ Çalıştırma
-
-### Backend'i Başlatın
-
-```bash
-# Proje kök dizininde
-python app.py
-```
-
-Backend şu adreste çalışacaktır: `http://localhost:5000`
-
-### Frontend'i Başlatın
-
-Yeni bir terminal açın:
-
-```bash
-cd dental-ai-web
+cp .env.example .env            # VITE_API_BASE_URL ve VITE_COGNITO_*
 npm run dev
 ```
 
-Frontend şu adreste çalışacaktır: `http://localhost:5173`
+</details>
 
-## 🎯 Kullanım
+<details>
+<summary><b>4️⃣ Mobil</b> (opsiyonel)</summary>
 
-1. Tarayıcınızda `http://localhost:5173` adresini açın
-2. "Dosya Seçmek İçin Tıklayın" butonuna tıklayarak veya sürükle-bırak ile röntgen görüntüsünü yükleyin
-3. "Analizi Başlat" butonuna tıklayın
-4. Analiz sonuçlarını inceleyin
-5. Geçmiş analizleri görmek için "Geçmiş Analizler" sayfasına gidin
+```bash
+cd mobile
+npm install
+cp .env.example .env            # EXPO_PUBLIC_API_URL ve EXPO_PUBLIC_COGNITO_*
+npm start
+```
 
-## 🔧 Teknolojiler
+</details>
 
-### Frontend
-- ⚛️ React 18.3
-- 🎨 Tailwind CSS 3.4
-- 🛣️ React Router 7.9
-- 📡 Axios 1.13
-- ⚡ Vite 7.1
-- 📄 jsPDF + autoTable
+<details>
+<summary><b>🔑 Ortam değişkenleri</b></summary>
 
-### Backend
-- 🐍 Python 3.10+
-- 🌶️ Flask
-- 🤖 YOLO (Ultralytics)
-- 🖼️ OpenCV
-- 🔄 Flask-CORS
-- 🔐 PyJWT
+| Dosya | Değişkenler |
+|:--|:--|
+| `backend/.env` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET_NAME`, `SECRET_KEY`, `FLASK_ENV`, `CORS_ORIGINS`, `USE_COGNITO`, `COGNITO_*`, `GOOGLE_CLIENT_ID/SECRET`, `GEMINI_API_KEY`, `GEMINI_MODELS`, `ADMIN_INVITE_CODE` |
+| `dental-ai-web/.env` | `VITE_API_BASE_URL`, `VITE_COGNITO_REGION`, `VITE_COGNITO_CLIENT_ID`, `VITE_COGNITO_DOMAIN` |
+| `mobile/.env` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_COGNITO_DOMAIN`, `EXPO_PUBLIC_COGNITO_CLIENT_ID` |
 
-## 📝 API Endpoints
+Ayrıntılar her klasördeki `.env.example` dosyasında. `.env` dosyaları git'e eklenmez.
 
-### GET /api/health
-Sunucu sağlık kontrolü
+</details>
 
-### POST /api/analyze
-Röntgen analizi
-- Body: FormData with 'file' field
-- Response: Analiz sonuçları (bulgular, bounding box koordinatları, risk seviyeleri)
+---
 
-### GET /api/history
-Tüm analiz geçmişini getir
+## ☁️ Canlıya Alma
 
-### GET /api/history/<id>
-Belirli bir analiz detayını getir
+### Backend → AWS Lambda
 
-### POST /api/register
-Yeni kullanıcı kaydı
+```bash
+python infrastructure/deploy_lambda.py --profile <aws-profili> \
+    --cors-origin https://<frontend-adresi> \
+    --budget-email <eposta>
+```
 
-### POST /api/login
-Kullanıcı girişi
+Tek komutla: Docker imajını derler ve ECR'a yükler → IAM yürütme rolünü oluşturur → Lambda fonksiyonunu ve herkese açık Function URL'i kurar → log saklama süresini ve aylık bütçe alarmını ayarlar. Tekrar çalıştırmak güvenlidir; mevcut kaynakları günceller.
 
-### GET /uploads/<filename>
-Yüklenmiş görselleri servis et
+> Lambda'da AWS anahtarı tutulmaz; erişim yürütme rolüyle sağlanır.
 
-## 🔒 Güvenlik Notları
+### Web → Vercel
 
-⚠️ **Önemli:** 
-- Bu sistem eğitim ve araştırma amaçlıdır
-- Klinik karar verme için kullanılmamalıdır
-- Her zaman profesyonel bir diş hekimine danışın
-- Dosya boyutu maksimum 16MB ile sınırlıdır
-- Sadece JPG, PNG ve JPEG formatları kabul edilir
-- Kullanıcı şifreleri hash'lenerek saklanır
+`main` dalına push yapıldığında Vercel otomatik yayınlar. Elle yayınlamak için repo kökünden:
 
-## 🤝 Katkıda Bulunma
+```bash
+vercel deploy --prod
+```
 
-1. Bu repository'yi fork edin
-2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
-3. Değişikliklerinizi commit edin (`git commit -m 'Add amazing feature'`)
-4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
-5. Pull Request oluşturun
+Vercel'de `VITE_API_BASE_URL` (Lambda adresi) ve `VITE_COGNITO_*` değişkenlerini tanımlamayı unutmayın.
 
-## � Lisans
+---
 
-Bu proje eğitim amaçlıdır.
+## 📡 API
 
-## 👨‍💻 Geliştirici
+Tüm uçlar `/api` ön ekiyle sunulur ve `Authorization: Bearer <token>` bekler (giriş/kayıt uçları hariç).
 
-Mert Köroğlu - [@koroglu0](https://github.com/koroglu0)
+<details>
+<summary><b>🔐 Kimlik doğrulama</b></summary>
 
-## 🙏 Teşekkürler
+| Metot | Uç | Açıklama |
+|:--|:--|:--|
+| `POST` | `/register` | Kayıt (doktor / hasta) |
+| `POST` | `/login` | Giriş, token döner |
+| `POST` | `/confirm-email` | E-posta doğrulama |
+| `POST` | `/forgot-password` · `/reset-password` | Şifre sıfırlama |
+| `POST` | `/refresh-token` | Token yenileme |
+| `POST` | `/cognito-callback` | Google (Hosted UI) dönüşü |
+| `POST` | `/complete-google-profile` | Google ile ilk girişte rol seçimi |
+| `GET` | `/me` | Oturumdaki kullanıcı |
 
-- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) - Nesne tespiti modeli
-- [React](https://react.dev/) - UI framework
-- [Flask](https://flask.palletsprojects.com/) - Backend framework
-- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
+</details>
+
+<details>
+<summary><b>🧠 Analiz</b></summary>
+
+| Metot | Uç | Açıklama |
+|:--|:--|:--|
+| `POST` | `/analyze` | Röntgen yükle ve YOLO ile analiz et |
+| `POST` | `/analyze-pending` | Hastanın gönderdiği röntgeni analiz et |
+| `POST` | `/patient/send-xray` | Hasta röntgeni doktora gönderir |
+| `GET` | `/doctor/pending-xrays` | Bekleyen röntgenler |
+| `GET` | `/history` | Analiz geçmişi |
+| `GET` · `DELETE` | `/analysis/<id>` | Tek analiz |
+| `GET` | `/analysis/image-url` | Görsel için presigned URL |
+| `POST` | `/generate-report` | Gemini klinik raporu |
+
+</details>
+
+<details>
+<summary><b>🩺 Klinik akış</b></summary>
+
+| Metot | Uç | Açıklama |
+|:--|:--|:--|
+| `POST` | `/feedbacks` | Doktordan hastaya geri bildirim |
+| `GET` | `/feedbacks/mine` · `/feedbacks/unread-count` | Hastanın bildirimleri |
+| `PUT` | `/feedbacks/<id>/read` | Okundu işaretle |
+| `GET` | `/appointments/slots` | Müsait saatler |
+| `POST` | `/appointments` | Randevu talebi |
+| `GET` | `/appointments/mine` · `/appointments/doctor` | Randevular |
+| `PUT` | `/appointments/<id>` | Randevu durumunu güncelle |
+| `POST` · `GET` · `PUT` · `DELETE` | `/notes`, `/notes/<id>` | Hasta notları |
+| `GET` | `/notes/doctor` · `/notes/patient/<id>` | Notları listele |
+
+</details>
+
+<details>
+<summary><b>🏥 Organizasyon ve yönetim</b></summary>
+
+| Metot | Uç | Açıklama |
+|:--|:--|:--|
+| `GET` · `POST` | `/organizations` | Listele / oluştur |
+| `GET` · `PUT` · `DELETE` | `/organizations/<id>` | Organizasyon detayı |
+| `POST` | `/organizations/join` · `/organizations/<id>/leave` | Katıl / ayrıl |
+| `GET` | `/organizations/<id>/members` | Üyeler |
+| `GET` · `POST` | `/organizations/<id>/invite-code[/regenerate]` | Davet kodu |
+| `GET` | `/users` · `/users/stats` | Kullanıcılar ve istatistikler |
+| `GET` · `PUT` · `DELETE` | `/users/<id>` | Kullanıcı yönetimi |
+| `POST` | `/users/<id>/toggle-status` | Hesabı aç / kapat |
+| `GET` | `/health` | Sağlık kontrolü |
+
+</details>
+
+---
+
+## 🔒 Güvenlik
+
+- 🔑 Kimlik doğrulama AWS Cognito ile; şifreler uygulamada saklanmaz
+- 🛂 Rol bazlı yetki: her uç, JWT'deki role göre korunur
+- 🙈 Hastalar yalnızca kendi röntgen ve analizlerine erişebilir
+- 🪣 S3 bucket'ı herkese kapalıdır; görseller süreli presigned URL ile açılır
+- 🌐 CORS yalnızca tanımlı frontend adreslerine izin verir
+- 🧾 Canlıda `SECRET_KEY` zorunludur; Lambda'da AWS anahtarı tutulmaz
+- 📏 Yalnızca JPG / PNG kabul edilir
+
+---
+
+## ⚠️ Sorumluluk Reddi
+
+> Bu proje bir **bitirme projesi** olarak eğitim ve araştırma amacıyla geliştirilmiştir.
+> Yapay zeka çıktıları **klinik tanı yerine geçmez**; kesin tanı ve tedavi için mutlaka bir diş hekimine başvurulmalıdır.
+
+---
+
+<div align="center">
+
+### 👨‍💻 Geliştirici
+
+**Mert Köroğlu** · [@koroglu0](https://github.com/koroglu0)
+
+<sub>Teşekkürler: <a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO</a> · <a href="https://react.dev/">React</a> · <a href="https://flask.palletsprojects.com/">Flask</a> · <a href="https://tailwindcss.com/">Tailwind CSS</a> · <a href="https://expo.dev/">Expo</a> · <a href="https://ai.google.dev/">Google Gemini</a></sub>
+
+<br>
+
+⭐ Projeyi beğendiyseniz yıldız bırakmayı unutmayın!
+
+</div>
