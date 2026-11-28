@@ -17,10 +17,12 @@ import PatientAppointmentsPage from './pages/PatientAppointmentsPage';
 import PendingAnalyzePage from './pages/PendingAnalyzePage';
 import PatientNotificationsPage from './pages/PatientNotificationsPage';
 import PatientFeedbackDetailPage from './pages/PatientFeedbackDetailPage';
+import SessionSync from './components/SessionSync';
 
 function App() {
   return (
     <div className="min-h-screen bg-background-light">
+      <SessionSync />
       <Router>
         <Routes>
           <Route path="/" element={<UploadPage />} />
